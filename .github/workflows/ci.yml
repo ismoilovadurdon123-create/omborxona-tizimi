@@ -1,1 +1,32 @@
 
+name: Omborxona CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 o'rnatish
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutubxonalarni o'rnatish
+        run: |
+          pip install -r requirements.txt
+
+      - name: Pytest avtomatik testlarni ishga tushirish
+        run: |
+          pytest
+
+      - name: Docker konteyner obrazini yig'ish (Build)
+        run: |
+          docker build -t omborxona-tizimi:latest .
